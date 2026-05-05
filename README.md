@@ -1,74 +1,74 @@
 # LSM-style-engine
 
-## هيكل الملفات
+## Project Structure
 
 ```
 LSM-style-engine/
-├── CMakeLists.txt          # إعدادات البناء باستخدام CMake
-├── README.md               # شرح المشروع وهيكل الملفات
-├── main.c                  # نقطة الدخول الرئيسية للتطبيق
-├── engine.c                # منطق محرك قواعد البيانات الوظيفي
-├── engine.h                # واجهة محرك القاعدة
-├── bptree.c                # تنفيذ شجرة B+ الأساسية
-├── bptree.h                # تعريف واجهة شجرة B+
-├── bpt_disk.c              # عمليات التخزين على القرص المتعلقة بشجرة B+
-├── bpt_disk.h              # واجهة تخزين القرص لشجرة B+
-├── page.c                  # إدارة الصفحات في الذاكرة
-├── page.h                  # واجهة إدارة الصفحات
-├── page_layout.h           # تعريف تخطيط الصفحة على القرص
-├── file_header.c           # معالجة رأس الملف
-├── file_header.h           # تعريف رأس الملف وحقوله
-├── indexhash.c             # هيكل بيانات تجزئة للفهرسة
-├── indexhash.h             # واجهة فهرس التجزئة
-├── process.c               # إدارة عمليات الإدخال/الإخراج والطلبات
-├── process.h               # واجهة إدارة العمليات
-├── processrecord.h         # تعريف سجلات العمليات
-├── wal_bpt.c               # تنفيذ WAL (Write-Ahead Log) لخوارزمية B+
-├── wal_bpt.h               # واجهة WAL لشجرة B+
-├── wal_process.c           # معالجة WAL وتنظيمها
-└── wal_process.h           # واجهة إدارة WAL
+├── CMakeLists.txt          # CMake build configuration
+├── README.md               # Project overview and file structure
+├── main.c                  # Application entry point
+├── engine.c                # Core engine logic for the database
+├── engine.h                # Engine interface definitions
+├── bptree.c                # Core B+ tree implementation
+├── bptree.h                # B+ tree interface definitions
+├── bpt_disk.c              # Disk storage operations for B+ tree
+├── bpt_disk.h              # Disk storage interface for B+ tree
+├── page.c                  # In-memory page management
+├── page.h                  # Page management interface
+├── page_layout.h           # On-disk page layout definitions
+├── file_header.c           # File header processing
+├── file_header.h           # File header definitions
+├── indexhash.c             # Hash index data structure
+├── indexhash.h             # Hash index interface
+├── process.c               # Request and process coordination
+├── process.h               # Process management interface
+├── processrecord.h         # Definition of operation records
+├── wal_bpt.c               # Write-Ahead Log support for B+ tree
+├── wal_bpt.h               # WAL interface for B+ tree
+├── wal_process.c           # WAL processing and management
+└── wal_process.h           # WAL management interface
 ```
 
-## شرح بسيط للملفات
+## File Overview
 
 - `main.c`
-  - نقطة الدخول للتطبيق. يربط بين مكونات المحرك وبناء البيانات.
+  - The application entry point. Connects engine components and handles initialization.
 
-- `engine.c` و `engine.h`
-  - تحتوي على طبقة المحرك الرئيسية التي تدير عمليات الإدخال، البحث، والتحديث.
+- `engine.c` and `engine.h`
+  - Implement the main database engine layer for insert, search, and update operations.
 
-- `bptree.c` و `bptree.h`
-  - توفير بنية شجرة B+ لعزل المفاتيح والبحث السريع.
+- `bptree.c` and `bptree.h`
+  - Provide the B+ tree data structure for indexed storage and fast lookups.
 
-- `bpt_disk.c` و `bpt_disk.h`
-  - مسؤولية تخزين واسترجاع صفحات شجرة B+ من القرص.
+- `bpt_disk.c` and `bpt_disk.h`
+  - Handle persistent storage and retrieval of B+ tree pages on disk.
 
-- `page.c` و `page.h`
-  - إدارة الصفحات في الذاكرة المؤقتة، بما في ذلك التحميل والتفريغ.
+- `page.c` and `page.h`
+  - Manage in-memory pages, including loading, caching, and eviction.
 
 - `page_layout.h`
-  - تعريف بنية الصفحة على القرص لضمان الثبات والتوافق.
+  - Defines the on-disk page format for durability and compatibility.
 
-- `file_header.c` و `file_header.h`
-  - تنظيم رأس الملف الذي يحتوي على معلومات الميتاداتا الأساسية.
+- `file_header.c` and `file_header.h`
+  - Manage the file header structure containing essential metadata.
 
-- `indexhash.c` و `indexhash.h`
-  - بنية فهرسة تجزئة لتسريع الوصول إلى السجلات.
+- `indexhash.c` and `indexhash.h`
+  - Implement a hash index structure to accelerate record access.
 
-- `process.c` و `process.h`
-  - تنسيق تنفيذ الطلبات وعمليات النظام داخل المحرك.
+- `process.c` and `process.h`
+  - Coordinate request execution and internal process handling.
 
 - `processrecord.h`
-  - تعريف النموذج المستخدم لتخزين تفاصيل كل عملية.
+  - Defines the record format used to store details about each operation.
 
-- `wal_bpt.c` و `wal_bpt.h`
-  - تنفيذ سجل الكتابة المسبق للعمليات الخاصة بشجرة B+ لضمان التعافي.
+- `wal_bpt.c` and `wal_bpt.h`
+  - Implement Write-Ahead Logging for B+ tree operations to support recovery.
 
-- `wal_process.c` و `wal_process.h`
-  - إدارة دورة حياة WAL، مثل التسجيل والاسترداد.
+- `wal_process.c` and `wal_process.h`
+  - Manage WAL lifecycle tasks such as logging and recovery.
 
-## ملاحظات صيانة
+## Maintenance Notes
 
-- التنظيم الحالي فصل جيدًا بين الطبقات: التخزين، الصفحات، البنية، والمزامنة.
-- إذا ازداد حجم المشروع، يمكنك إنشاء مجلدات فرعية مثل `src/` و `include/` و `wal/`.
-- اجعل كل ملف مسؤولًا عن طبقة واحدة فقط لتسهيل الصيانة والاختبارات.
+- The current structure separates key layers: storage, paging, data structures, and logging.
+- If the project grows, consider organizing files into subdirectories like `src/`, `include/`, and `wal/`.
+- Keep each file focused on one layer to simplify maintenance and testing.
